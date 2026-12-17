@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Voice Message for You</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+  <div class="petals"></div>
+  <main class="shell content">
+    <a class="back" href="letter.html">← Back</a>
+    <div class="eyebrow">Page 4 · Listen closely</div>
+    <h1>A Voice Message <span>for You</span> 🎧</h1>
+    <p class="sub">Close your eyes, listen to my voice, and keep this little memory close to your heart…</p>
+    <section class="audio-card">
+      <div class="audio-icon">♫</div>
+      <p class="script">A little message from my heart to yours ♡</p>
+      <p class="hint">Tap the play button to hear the audio from your special video.</p>
+      <audio id="voicePlayer" class="voice-player" controls preload="auto" playsinline>
+        <source src="./voice-message.m4a" type="audio/mp4">
+        <source src="./voice-message.mp3" type="audio/mpeg">
+        Your browser does not support audio playback.
+      </audio>
+      <p id="audioStatus" class="hint" role="status">Your voice message is ready. Press Play. ♡</p>
+    </section>
+    <a class="btn" href="reasons.html">Why I love you →</a>
+  </main>
+  <script>
+    const player = document.getElementById('voicePlayer');
+    const status = document.getElementById('audioStatus');
+    player.addEventListener('playing', () => status.textContent = 'Playing your voice message ❤️');
+    player.addEventListener('ended', () => status.textContent = 'End of your voice message. ❤️');
+    player.addEventListener('error', () => status.textContent = 'Audio could not load. Please make sure voice-message.m4a and voice-message.mp3 are uploaded beside voice.html.');
+  </script>
+</body>
+</html>
